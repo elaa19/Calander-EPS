@@ -58,7 +58,7 @@ function App() {
     for (let i = 0; i < data.length; i++) {
       const row = data[i];
       // Index Mapping for new EXPA sheet
-      // 0: EP ID, 1: EP Name, 2: Opportunity Title, 3: Start Date, 4: End Date, 5: Status, 6: Country, 7: Gender
+      // 0: EP ID, 1: EP Name, 2: Opportunity Title, 3: Start Date, 4: End Date, 5: Status, 6: Country, 7: Gender, 8: Programme
       if (i === 0 && row[0] === 'EP ID') continue; // skip header
 
       const nameStr = row[1] ? row[1].toString().trim() : "";
@@ -66,6 +66,7 @@ function App() {
       const endDateStr = row[4] ? row[4].toString().trim() : "";
       const countryStr = row[6] ? row[6].toString().trim() : "";
       const genderStr = row[7] ? row[7].toString().trim() : "";
+      const progStr = row[8] ? row[8].toString().trim() : "GV";
 
       if (startDateStr) {
         const arrivalDate = new Date(startDateStr);
@@ -82,7 +83,8 @@ function App() {
             endDate: endDate,
             name: nameStr || 'Unknown EP',
             gender: (genderStr || '').toLowerCase().includes('f') ? 'Female' : 'Male',
-            country: countryStr || 'Unknown'
+            country: countryStr || 'Unknown',
+            prog: progStr
           });
         }
       }
@@ -370,9 +372,12 @@ function App() {
                           </div>
                           <div>
                             <h4 className="font-bold text-gray-700 text-lg leading-tight mb-1">{ep.name}</h4>
-                            <div className="flex items-center gap-1.5 text-xs font-medium text-gray-500">
-                              <MapPin className="w-3.5 h-3.5 text-gray-500" />
-                              <span>{ep.country}</span>
+                            <div className="flex items-center gap-2">
+                              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-gray-100 text-gray-600 border border-gray-200 tracking-wide">{ep.prog}</span>
+                              <div className="flex items-center gap-1 text-xs font-medium text-gray-500">
+                                <MapPin className="w-3.5 h-3.5 text-gray-500" />
+                                <span>{ep.country}</span>
+                              </div>
                             </div>
                           </div>
                         </div>
